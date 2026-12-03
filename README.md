@@ -178,7 +178,7 @@ That image used the ``MYSQL_*`` variables, the ports and the ``/data`` volume of
 
 ### From the 2018 state of this repository
 
-The ``oldstable`` branch (Ubuntu 16.04, PHP 7.0, daloRADIUS 0.9-9) receives no security fixes any more.
+The 2018 version of this image (Ubuntu 16.04, PHP 7.0, daloRADIUS 0.9-9, commit ``44ce9ea``) receives no security fixes any more.
 
 * The ``RADIUS_DB_*`` variables still work.
 * The operators interface moved from port ``80`` to port ``8000``; port ``80`` now serves the users portal, which used to be a sub directory. Port ``443`` is no longer exposed, it never served TLS.
