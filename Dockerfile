@@ -4,10 +4,11 @@
 ARG PHP_VERSION=8.4
 FROM php:${PHP_VERSION}-apache
 
-# Refuse to build on a PHP release that predates the fixes for the
-# October 2026 remote code execution advisories (CVE-2026-109618 and
+# Refuse to build on a PHP release that predates the security releases of
+# 19 November 2026 (CVE-2026-126714 "phpAfterShell", CVE-2026-115560 and
+# others; they include the October 2026 fixes for CVE-2026-109618 and
 # CVE-2026-109619). This catches stale, locally cached base images.
-RUN php -r '$fixed = ["8.2" => "8.2.35", "8.3" => "8.3.36", "8.4" => "8.4.27", "8.5" => "8.5.12"]; $branch = PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION; if (version_compare(PHP_VERSION, "8.2.0", "<") || (isset($fixed[$branch]) && version_compare(PHP_VERSION, $fixed[$branch], "<"))) { fwrite(STDERR, "PHP " . PHP_VERSION . " lacks the fixes for CVE-2026-109618 and CVE-2026-109619. Rebuild with --pull or a newer PHP_VERSION.\n"); exit(1); }'
+RUN php -r '$fixed = ["8.2" => "8.2.36", "8.3" => "8.3.37", "8.4" => "8.4.28", "8.5" => "8.5.13"]; $branch = PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION; if (version_compare(PHP_VERSION, "8.2.0", "<") || (isset($fixed[$branch]) && version_compare(PHP_VERSION, $fixed[$branch], "<"))) { fwrite(STDERR, "PHP " . PHP_VERSION . " predates the PHP security releases of 19 November 2026. Rebuild with --pull or a newer PHP_VERSION.\n"); exit(1); }'
 
 # Runtime tools: radclient (user connectivity tests and disconnects), ifconfig
 # and top (server status page) and the MariaDB client (database setup and

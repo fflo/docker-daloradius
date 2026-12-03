@@ -123,10 +123,10 @@ The ``PHP_VERSION`` build argument selects the tag of the official PHP image and
 
 ```bash
 # Build on another branch or on an exact release
-docker build --pull --build-arg PHP_VERSION=8.4.27 -t "$IMAGE_NAME" .
+docker build --pull --build-arg PHP_VERSION=8.4.28 -t "$IMAGE_NAME" .
 ```
 
-The build fails on PHP releases that predate the fixes for CVE-2026-109618 and CVE-2026-109619 (older than 8.2.35, 8.3.36, 8.4.27 or 8.5.12). In addition, ``daloradius-php.ini`` disables session upload progress, which daloRADIUS does not use and which is the attack surface of CVE-2026-109619 and CVE-2026-115560.
+The build fails on PHP releases that predate the security releases of 19 November 2026 (older than 8.2.36, 8.3.37, 8.4.28 or 8.5.13). Those fix CVE-2026-126714 ("phpAfterShell", a flaw in the file based session storage that daloRADIUS uses) and CVE-2026-115560, and include the October fixes for CVE-2026-109618 and CVE-2026-109619. In addition, ``daloradius-php.ini`` keeps session upload progress disabled, which daloRADIUS does not use.
 
 ### Testing
 
@@ -151,7 +151,7 @@ Builds of the ``master`` branch that pass the smoke test are published to Docker
 |:-----------------------|:---------------------------------------------------|
 | ``latest``             | Most recent build                                  |
 | ``2.4``                | Most recent build of that daloRADIUS version       |
-| ``2.4-php8.4.27``      | That daloRADIUS version on that exact PHP release  |
+| ``2.4-php8.4.28``      | That daloRADIUS version on that exact PHP release  |
 
 ### Setup
 
